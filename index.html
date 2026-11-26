@@ -50,6 +50,7 @@
         <li><a href="#about"><i class="bi bi-person navicon"></i><span>Apie mane</span></a></li>
         <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Patirtis</span></a></li>
         <li><a href="#portfolio"><i class="bi bi-images navicon"></i><span>Portfolio</span></a></li>
+        <li><a href="#module"><i class="bi bi-images navicon"></i><span>Modulis</span></a></li>
         <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i><span>Paslaugos</span></a></li>
         <li><a href="#contact"><i class="bi bi-envelope navicon"></i><span>Kontaktinė informacija</span></a></li>
       </ul>
@@ -88,6 +89,9 @@
       <div class="container section-title" data-aos="fade-up">
         <h2>Apie mane</h2>
       </div><!-- End Section Title -->
+
+      <div class="square"></div>
+      <div class="circle"></div>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
@@ -327,6 +331,34 @@
 
     </section><!-- /Portfolio Section -->
 
+    <!--modulis kanban-->
+    <section id="module">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Modulis</h2>
+      </div>
+      <table>
+        <tr>
+          <td><h6>Bendras xp:</h6><p>160</p></td>
+          <td><h6>Lygis:</h6><p>3</p></td>
+          <td><h6>Rangas:</h6><p>specialistas</p></td>
+        </tr>
+        <tr>
+          <td colspan="3">
+            <label>Iki kito lygio:</label>
+            <progress value="50" max="100"></progress>
+          </td>
+        </tr>
+        <tr>
+          <td><p>Igūdžiai: 6</p></td>
+          <td><p>Atlikta: 3</p></td>
+          <td><p>Procentas: 50%</p></td>
+        </tr>
+      </table>
+
+      <table id="moduleSkills" class="wraper">
+      </table>
+    </section>
+
     <!-- Services Section -->
     <section id="services" class="services section">
 
@@ -334,28 +366,31 @@
       <div class="container section-title" data-aos="fade-up">
         <h2>Paslaugos</h2>
       </div><!-- End Section Title -->
-      <table>
-        <tr>
-          <th>Paslauga</th>
-          <th>Aprašymas</th>
-          <th>Kaina</th>
-        </tr>
-        <tr>
-          <td>PCB dizainas</td>
-          <td>Pagal paskirtį sukurtas PCB</td>
-          <td>Nuo 60€</td>
-        </tr>
-        <tr>
-          <td>Realtime programos kūrimas</td>
-          <td>Programa skirta realtime cpu informacijai apdoroti</td>
-          <td>Nuo 80€</td>
-        </tr>
-        <tr>
-          <td>MatLab informacijos analizė</td>
-          <td>Filtruojama arba analizuojama pateikta informacija</td>
-          <td>Nuo 30€</td>
-        </tr>
-      </table>
+
+      <div id="paslauguLentele">
+        <table>
+          <tr>
+            <th>Paslauga</th>
+            <th>Aprašymas</th>
+            <th>Kaina</th>
+          </tr>
+          <tr>
+            <td>PCB dizainas</td>
+            <td>Pagal paskirtį sukurtas PCB</td>
+            <td>Nuo 60€</td>
+          </tr>
+          <tr>
+            <td>Realtime programos kūrimas</td>
+            <td>Programa skirta realtime cpu informacijai apdoroti</td>
+            <td>Nuo 80€</td>
+          </tr>
+          <tr>
+            <td>MatLab informacijos analizė</td>
+            <td>Filtruojama arba analizuojama pateikta informacija</td>
+            <td>Nuo 30€</td>
+          </tr>
+        </table>
+      </div>
 
       <br>
       <h6>Paslaugoms atlikti naudojama programinė įranga</h6>
@@ -433,31 +468,49 @@
           </div>
 
           <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+            <form class="forma" id="kontaktoForma" data-aos="fade-up" data-aos-delay="200">
               <div class="row gy-4">
 
                 <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  <input id="name" type="text" name="name" class="form-control" placeholder="Vardas">
+                </div>
+
+                <div class="col-md-6">
+                  <input id="surname" type="text" name="surname" class="form-control" placeholder="Pavardė">
                 </div>
 
                 <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  <input id="email" type="text" class="form-control" name="email" placeholder="E-paštas">
+                </div>
+
+                <div class="col-md-6">
+                  <input id="phone" type="text" class="form-control" name="phone" placeholder="Telefono numeris" oninput="this.value = phoneFormat(this.value)">
                 </div>
 
                 <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                  <input id="adress" type="text" class="form-control" name="adress" placeholder="Adresas">
                 </div>
+                <div id = "eval">
+                  <div>
+                    <label for="eval1">Ar patiko mano nuotrauka? (1-10)</label>
+                    <input type="range" min="1" max="10" step="1" value="1" style="width: 100%;" name="eval1" id="eval1">
+                  </div>
 
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                  <div>
+                    <label for="eval2">Ar patiko spalvotas fonas? (1-10)</label>
+                    <input type="range" min="1" max="10" step="1" value="1" style="width: 100%;" name="eval2" id="eval2">
+                  </div>
+
+                  <div>
+                    <label for="eval3">Ar patiko animacijos? (1-10)</label>
+                    <input type="range" min="1" max="10" step="1" value="1" style="width: 100%;" name="eval3" id="eval3">
+                  </div>
                 </div>
-
                 <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
+                  <div id="error" style="white-space: pre; text-align: left; color:red;"></div>
+                  <div id="feedBack" style="white-space: pre; text-align: left;"></div>
+                  <button disabled id ="submit" type="submit" onclick="submiting()">Send Message</button>
+                  <button id ="clear" type="clear" onclick="clearing()">Clear information</button>
                 </div>
 
               </div>
@@ -517,6 +570,8 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js">
+  </script>
 
 </body>
 

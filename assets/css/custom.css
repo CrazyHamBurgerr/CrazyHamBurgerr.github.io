@@ -9,7 +9,7 @@ h1, h2, h3, h4, h5, h6{
 
 p{
     color:steelblue;
-    padding: 20px;
+    padding: 5px;
 }
 
 button{
@@ -113,16 +113,99 @@ ol {
     border-color: beige;
 }
 
-tr:nth-child(even) {
- background-color: #eeeeee;
-}
-th{
-    background-color: lightgreen;
+#paslauguLentele{
+    tr:nth-child(even) {
+    background-color: #eeeeee;
+    }
+    th, td, table{
+        padding: 10px;
+        border: 1px solid;
+        border-collapse: collapse;
+        text-align: center;
+    }
+    th{
+        background-color: lightgreen;
+    }
+    
 }
 
-table, td, th{
-    padding: 10px;
-    border: 1px solid;
-    border-collapse: collapse;
+#module table.wraper{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width:auto;
+}
+
+#module table{
+    align-items: center;
+    width: 500px;
+    margin: 5px auto;
+}
+
+#module p{
+    margin-bottom: 1px;
+}
+
+#module td{
     text-align: center;
+    vertical-align: top;
+    margin: auto;
+    border: solid 2px lightslategray;
+}
+
+table.wraper section{
+    padding: 5px;
+    margin: 5px;
+    vertical-align: middle;
+    border: dashed 2px beige;
+    height: fit-content;
+}
+
+#module h4, h6{
+    background-color: lightgreen;
+    color:black;
+    border-bottom: 2px solid grey;
+}
+
+#services{
+    background-image: linear-gradient(to bottom, red, yellow, red);
+    background-size: 200% 200%;
+    animation-name:Animation;
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease;
+}
+
+@keyframes Animation { 
+    0%{background-position-y: 0%;}
+    100%{background-position-y: 200%;}
+}
+
+div.square{
+    margin:auto;
+    margin-bottom: 40px;
+    width: 50px;
+    height: 50px;
+    background-color: aqua;
+    animation: Spin 2s ease infinite;
+}
+
+@keyframes Spin{
+    50%{scale: 200%; transform:rotate(180deg)}
+    to{transform: rotate(360deg);}
+}
+
+div.circle{
+    margin:0 50% 0 50%;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-image: linear-gradient(to bottom, blueviolet, lightskyblue);
+    background-color: aquamarine;
+    animation: Slide 8s ease infinite;
+}
+
+@keyframes Slide{
+    35%{margin:0 0 0 70%; transform: rotate(180deg)}
+    65%{margin:0 0 0 30%; transform: rotate(-180deg)}
 }
