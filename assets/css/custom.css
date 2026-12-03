@@ -3,6 +3,7 @@ body{
 }
 
 h1, h2, h3, h4, h5, h6{
+    padding: 5px;
     color:purple;
     font-family:'Trebuchet MS';
 }
@@ -168,6 +169,7 @@ table.wraper section{
 }
 
 #services{
+    padding: 15px;
     background-image: linear-gradient(to bottom, red, yellow, red);
     background-size: 200% 200%;
     animation-name:Animation;

@@ -2,7 +2,8 @@ console.log('hello world');
 const form = document.getElementById("kontaktoForma");
 const feedBack = document.getElementById("feedBack");
 const errorlog = document.getElementById("error");
-const table = document.getElementById("moduleSkills");
+const skillTable = document.getElementById("moduleSkills");
+const progressTable = document.getElementById("progressTable");
 
 const submitButton = document.getElementById("submit");
 const firstname = document.getElementById("name");
@@ -14,19 +15,44 @@ const eval1 = document.getElementById("eval1");
 const eval2 = document.getElementById("eval2");
 const eval3 = document.getElementById("eval3");
 
-const igudziai = [
+let skills;
+if ("skillData" in sessionStorage){
+    skills = JSON.parse(sessionStorage.getItem("skillData"));
+}
+else{
+    sessionStorage.clear();
+    skills = [
     {name:"Kvantinė mechanika", xp:80, state: 1},
     {name:"Lustų projektavimas", xp:70, state: 1},
     {name:"Ką reiškia būti žmogumi", xp:0, state: 2},
     {name:"PCB projektavimas", xp:60, state: 3},
     {name:"MatLab", xp:60, state: 3},
     {name:"Realtime programų dizainas", xp:40, state: 3}
-];
+    ];
+}
 
-let row = table.insertRow();
-let header1 = row.insertCell(0);
-let header2 = row.insertCell(1);
-let header3 = row.insertCell(2);
+const total = {totalxp:0, totalSkills:0, completedSkills:0}
+
+
+//skill lentele
+let skillRow = skillTable.insertRow();
+let header1 = skillRow.insertCell(0);
+let header2 = skillRow.insertCell(1);
+let header3 = skillRow.insertCell(2);
+
+//progress lentele
+let progressRow1 = progressTable.insertRow();
+let pcell10 = progressRow1.insertCell(0);
+let pcell11 = progressRow1.insertCell(1);
+let pcell12 = progressRow1.insertCell(2);
+let progressRow2 = progressTable.insertRow();
+let pcell20 = progressRow2.insertCell(0);
+pcell20.colSpan = 3;
+let progressRow3 = progressTable.insertRow();
+let pcell30 = progressRow3.insertCell(0);
+let pcell31 = progressRow3.insertCell(1);
+let pcell32 = progressRow3.insertCell(2);
+
 dataUpdate();
 
 function dataUpdate(){
@@ -34,17 +60,26 @@ function dataUpdate(){
     header2.innerHTML = "<h4>Mokomasi</h4>";
     header3.innerHTML = "<h4>Atlikta</h4>";
 
-    for (let i=0; i<igudziai.length; i++){
-        if (igudziai[i].state==1){
-            header1 = kanbanFormat(header1, igudziai[i], i);
+    total.totalxp = 0;
+    total.totalSkills = skills.length;
+    total.completedSkills = 0;
+
+    for (let i=0; i<skills.length; i++){
+        if (skills[i].state==1){
+            header1 = kanbanFormat(header1, skills[i], i);
         }
-        if (igudziai[i].state==2){
-            header2 = kanbanFormat(header2, igudziai[i], i);
+        if (skills[i].state==2){
+            header2 = kanbanFormat(header2, skills[i], i);
         }
-        if (igudziai[i].state==3){
-            header3 = kanbanFormat(header3, igudziai[i], i);
+        if (skills[i].state==3){
+            header3 = kanbanFormat(header3, skills[i], i);
+            total.totalxp += skills[i].xp;
+            total.completedSkills++;
         }
     }
+
+    progressUpdate(total);
+    sessionStorage.setItem("skillData", JSON.stringify(skills));
 }
 
 function kanbanFormat(head, entry, i){
@@ -56,8 +91,47 @@ function kanbanFormat(head, entry, i){
     return head;
 }
 
+function progressUpdate(totalTemp){
+    pcell10.innerHTML = "<h6>Bendras xp:</h6><p>" + totalTemp.totalxp + "</p>";
+    pcell11.innerHTML = "<h6>Lygis:</h6>";
+    pcell12.innerHTML = "<h6>Rangas:</h6>";
+    pcell20.innerHTML = "<label>Iki kito lygio:</label>";
+
+    if (totalTemp.totalxp > 299){
+        pcell11.innerHTML += "<p>4</p>";
+        pcell12.innerHTML += "<p>Profesionalas</p>";
+        pcell20.innerHTML += "<p>Pasiektas maksimalus lygis<p>";
+    }
+    else if (totalTemp.totalxp > 149){
+        pcell11.innerHTML += "<p>3</p>";
+        pcell12.innerHTML += "<p>Specialistas</p>";
+        pcell20.innerHTML += "<progress value=" + Number(totalTemp.totalxp-150) + " max=" + 150 + "></progress>";
+    }
+    else if (totalTemp.totalxp > 49){
+        pcell11.innerHTML += "<p>2</p>";
+        pcell12.innerHTML += "<p>Praktikantas</p>";
+        pcell20.innerHTML += "<progress value=" + Number(totalTemp.totalxp-50) + " max=" + 100 + "></progress>";
+    }
+    else if (totalTemp.totalxp >= 0){
+        pcell11.innerHTML += "<p>1</p>";
+        pcell12.innerHTML += "<p>Pradedantysis</p>";
+        pcell20.innerHTML += "<progress value=" + totalTemp.totalxp + " max=" + 50 + "></progress>";
+    }
+    else{
+        pcell11.innerHTML += "<p>nėra:</p>";
+        pcell12.innerHTML += "<p>nėra:</p>";
+        pcell20.innerHTML += "<progress value=" + 0 + " max=" + 100 + "></progress>";
+    }
+    
+    pcell30.innerHTML = "<p>Igudžiai: " + totalTemp.totalSkills + "</p>";
+    pcell31.innerHTML = "<p>Atlikta: " + totalTemp.completedSkills + "</p>";
+    let percent = Number(totalTemp.completedSkills/totalTemp.totalSkills*100)
+    if (percent%1 == 0){pcell32.innerHTML = "<p>Igudžiai: " + percent + "%</p>";}
+    else{pcell32.innerHTML = "<p>Igudžiai: " + percent.toFixed(2) + "%</p>";}
+}
+
 function stateUpdate(i, newState){
-    igudziai[i].state = newState;
+    skills[i].state = newState;
     dataUpdate();
 }
 
